@@ -5,18 +5,26 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  HealthStatus,
+  NewsletterStats,
+  NewsletterSubscribeRequest,
+  NewsletterSubscribeResponse,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
-import type { ErrorType } from "../custom-fetch";
+import type { ErrorType, BodyType } from "../custom-fetch";
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -92,6 +100,173 @@ export function useHealthCheck<
   request?: SecondParameter<typeof customFetch>;
 }): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getHealthCheckQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Adds an email to the PNW Pathways newsletter list
+ * @summary Subscribe to the newsletter
+ */
+export const getSubscribeToNewsletterUrl = () => {
+  return `/api/newsletter/subscribe`;
+};
+
+export const subscribeToNewsletter = async (
+  newsletterSubscribeRequest: NewsletterSubscribeRequest,
+  options?: RequestInit,
+): Promise<NewsletterSubscribeResponse> => {
+  return customFetch<NewsletterSubscribeResponse>(
+    getSubscribeToNewsletterUrl(),
+    {
+      ...options,
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...options?.headers },
+      body: JSON.stringify(newsletterSubscribeRequest),
+    },
+  );
+};
+
+export const getSubscribeToNewsletterMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof subscribeToNewsletter>>,
+    TError,
+    { data: BodyType<NewsletterSubscribeRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof subscribeToNewsletter>>,
+  TError,
+  { data: BodyType<NewsletterSubscribeRequest> },
+  TContext
+> => {
+  const mutationKey = ["subscribeToNewsletter"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof subscribeToNewsletter>>,
+    { data: BodyType<NewsletterSubscribeRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return subscribeToNewsletter(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type SubscribeToNewsletterMutationResult = NonNullable<
+  Awaited<ReturnType<typeof subscribeToNewsletter>>
+>;
+export type SubscribeToNewsletterMutationBody =
+  BodyType<NewsletterSubscribeRequest>;
+export type SubscribeToNewsletterMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Subscribe to the newsletter
+ */
+export const useSubscribeToNewsletter = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof subscribeToNewsletter>>,
+    TError,
+    { data: BodyType<NewsletterSubscribeRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof subscribeToNewsletter>>,
+  TError,
+  { data: BodyType<NewsletterSubscribeRequest> },
+  TContext
+> => {
+  return useMutation(getSubscribeToNewsletterMutationOptions(options));
+};
+
+/**
+ * Returns total signups and breakdowns useful for a community impact view
+ * @summary Get aggregated newsletter signup stats
+ */
+export const getGetNewsletterStatsUrl = () => {
+  return `/api/newsletter/stats`;
+};
+
+export const getNewsletterStats = async (
+  options?: RequestInit,
+): Promise<NewsletterStats> => {
+  return customFetch<NewsletterStats>(getGetNewsletterStatsUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetNewsletterStatsQueryKey = () => {
+  return [`/api/newsletter/stats`] as const;
+};
+
+export const getGetNewsletterStatsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getNewsletterStats>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getNewsletterStats>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetNewsletterStatsQueryKey();
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getNewsletterStats>>
+  > = ({ signal }) => getNewsletterStats({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getNewsletterStats>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetNewsletterStatsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getNewsletterStats>>
+>;
+export type GetNewsletterStatsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get aggregated newsletter signup stats
+ */
+
+export function useGetNewsletterStats<
+  TData = Awaited<ReturnType<typeof getNewsletterStats>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getNewsletterStats>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetNewsletterStatsQueryOptions(options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;

@@ -14,3 +14,46 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Adds an email to the PNW Pathways newsletter list
+ * @summary Subscribe to the newsletter
+ */
+
+export const SubscribeToNewsletterBody = zod.object({
+  firstName: zod.string().min(1),
+  lastName: zod.string().optional(),
+  email: zod.string().email(),
+  gradeLevel: zod
+    .string()
+    .optional()
+    .describe(
+      'Grade level or role (e.g. \"High School Senior (12th)\", \"Parent \/ Guardian\")',
+    ),
+  interests: zod.array(
+    zod.enum([
+      "scholarships",
+      "internships",
+      "tours",
+      "jobs",
+      "mentorship",
+      "consulting",
+    ]),
+  ),
+});
+
+export const SubscribeToNewsletterResponse = zod.object({
+  id: zod.number(),
+  email: zod.string(),
+  message: zod.string(),
+});
+
+/**
+ * Returns total signups and breakdowns useful for a community impact view
+ * @summary Get aggregated newsletter signup stats
+ */
+export const GetNewsletterStatsResponse = zod.object({
+  totalSubscribers: zod.number(),
+  interestCounts: zod.record(zod.string(), zod.number()),
+  gradeLevelCounts: zod.record(zod.string(), zod.number()),
+});

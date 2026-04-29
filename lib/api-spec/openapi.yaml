@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: newsletter
+    description: Newsletter signups
 paths:
   /healthz:
     get:
@@ -24,6 +26,38 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /newsletter/subscribe:
+    post:
+      operationId: subscribeToNewsletter
+      tags: [newsletter]
+      summary: Subscribe to the newsletter
+      description: Adds an email to the PNW Pathways newsletter list
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewsletterSubscribeRequest"
+      responses:
+        "200":
+          description: Subscribed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsletterSubscribeResponse"
+  /newsletter/stats:
+    get:
+      operationId: getNewsletterStats
+      tags: [newsletter]
+      summary: Get aggregated newsletter signup stats
+      description: Returns total signups and breakdowns useful for a community impact view
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsletterStats"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +67,62 @@ components:
           type: string
       required:
         - status
-
+    NewsletterSubscribeRequest:
+      type: object
+      properties:
+        firstName:
+          type: string
+          minLength: 1
+        lastName:
+          type: string
+        email:
+          type: string
+          format: email
+        gradeLevel:
+          type: string
+          description: Grade level or role (e.g. "High School Senior (12th)", "Parent / Guardian")
+        interests:
+          type: array
+          items:
+            type: string
+            enum:
+              - scholarships
+              - internships
+              - tours
+              - jobs
+              - mentorship
+              - consulting
+      required:
+        - firstName
+        - email
+        - interests
+    NewsletterSubscribeResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        message:
+          type: string
+      required:
+        - id
+        - email
+        - message
+    NewsletterStats:
+      type: object
+      properties:
+        totalSubscribers:
+          type: integer
+        interestCounts:
+          type: object
+          additionalProperties:
+            type: integer
+        gradeLevelCounts:
+          type: object
+          additionalProperties:
+            type: integer
+      required:
+        - totalSubscribers
+        - interestCounts
+        - gradeLevelCounts

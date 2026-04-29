@@ -7,3 +7,9 @@
  */
 
 export * from "./healthStatus";
+export * from "./newsletterStats";
+export * from "./newsletterStatsGradeLevelCounts";
+export * from "./newsletterStatsInterestCounts";
+export * from "./newsletterSubscribeRequest";
+export * from "./newsletterSubscribeRequestInterestsItem";
+export * from "./newsletterSubscribeResponse";

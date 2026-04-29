@@ -2,7 +2,15 @@
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+PNW Pathways — non-profit web platform connecting underrepresented Pacific Northwest students to scholarships, internships, mentorship, jobs, and campus tours. Single-page editorial site with a working newsletter signup backed by Postgres.
+
+Artifacts:
+- `pnw-pathways` (react-vite, mounted at `/`) — landing page
+- `api-server` (Express, mounted at `/api`) — newsletter subscribe + stats endpoints
+
+Dynamic features:
+- Newsletter signup persists to `newsletter_subscribers` table
+- Live subscriber count surfaced via `/api/newsletter/stats`
 
 ## Stack
 

@@ -8,3 +8,41 @@
 export interface HealthStatus {
   status: string;
 }
+
+export type NewsletterSubscribeRequestInterestsItem =
+  (typeof NewsletterSubscribeRequestInterestsItem)[keyof typeof NewsletterSubscribeRequestInterestsItem];
+
+export const NewsletterSubscribeRequestInterestsItem = {
+  scholarships: "scholarships",
+  internships: "internships",
+  tours: "tours",
+  jobs: "jobs",
+  mentorship: "mentorship",
+  consulting: "consulting",
+} as const;
+
+export interface NewsletterSubscribeRequest {
+  /** @minLength 1 */
+  firstName: string;
+  lastName?: string;
+  email: string;
+  /** Grade level or role (e.g. "High School Senior (12th)", "Parent / Guardian") */
+  gradeLevel?: string;
+  interests: NewsletterSubscribeRequestInterestsItem[];
+}
+
+export interface NewsletterSubscribeResponse {
+  id: number;
+  email: string;
+  message: string;
+}
+
+export type NewsletterStatsInterestCounts = { [key: string]: number };
+
+export type NewsletterStatsGradeLevelCounts = { [key: string]: number };
+
+export interface NewsletterStats {
+  totalSubscribers: number;
+  interestCounts: NewsletterStatsInterestCounts;
+  gradeLevelCounts: NewsletterStatsGradeLevelCounts;
+}

@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PNW Pathways</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f9f7f4;
+    --forest: #1a3a2a;
+    --sage: #4a7c5f;
+    --moss: #8aab8e;
+    --cream: #f2ede4;
+    --gold: #c9a84c;
+    --mist: #dce8e0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(249,247,244,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(74,124,95,0.15);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--forest);
+    letter-spacing: -0.02em;
+    cursor: pointer;
+  }
+  .nav-logo span { color: var(--sage); }
+  .nav-links {
+    display: flex; gap: 0.25rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--forest);
+    padding: 0.4rem 0.75rem;
+    border-radius: 20px;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .nav-links a:hover { background: var(--mist); color: var(--sage); }
+  .nav-cta {
+    background: var(--forest) !important;
+    color: var(--cream) !important;
+  }
+  .nav-cta:hover { background: var(--sage) !important; color: var(--white) !important; }
+
+  /* ===== HERO ===== */
+  #home {
+    min-height: 100vh;
+    background: var(--forest);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 100px 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #home::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(138,171,142,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(201,168,76,0.08) 0%, transparent 50%);
+  }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--moss);
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .logo-circle {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    border: 2px solid rgba(138,171,142,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 2rem;
+    background: rgba(255,255,255,0.05);
+    position: relative;
+  }
+  .logo-circle-inner {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream);
+    text-align: center;
+    line-height: 1;
+  }
+  .logo-circle-inner .pnw { font-size: 2.2rem; font-weight: 900; display: block; }
+  .logo-circle-inner .x { font-size: 0.7rem; color: var(--moss); display: block; margin: 2px 0; }
+  .logo-circle-inner .pathways { font-size: 0.95rem; font-weight: 700; display: block; letter-spacing: 0.05em; }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--moss);
+  }
+  .hero-sub {
+    font-size: 1.05rem; font-weight: 300;
+    color: rgba(249,247,244,0.65);
+    max-width: 520px;
+    line-height: 1.65;
+    margin: 0 auto 2.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+  }
+  .hero-badges {
+    display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .badge {
+    border: 1px solid rgba(138,171,142,0.4);
+    border-radius: 20px;
+    padding: 0.35rem 1rem;
+    font-size: 0.78rem; font-weight: 500;
+    color: var(--moss);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--cream); color: var(--forest);
+    border: none; border-radius: 30px;
+    padding: 0.85rem 2rem; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: all 0.25s;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--cream);
+    border: 1px solid rgba(249,247,244,0.3); border-radius: 30px;
+    padding: 0.85rem 2rem; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .btn-outline:hover { border-color: var(--moss); color: var(--moss); }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    color: rgba(249,247,244,0.3);
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(138,171,142,0.5), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+  /* ===== SECTION BASE ===== */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.1;
+    color: var(--forest);
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: #555; line-height: 1.7;
+    max-width: 600px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+  }
+
+  /* ===== MISSION ===== */
+  #mission { background: var(--white); }
+  .mission-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center; margin-top: 3rem;
+  }
+  .mission-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 300;
+    font-style: italic;
+    color: var(--forest);
+    line-height: 1.5;
+    border-left: 3px solid var(--sage);
+    padding-left: 1.5rem;
+  }
+  .mission-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .stat-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid rgba(74,124,95,0.1);
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900;
+    color: var(--forest); line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: #888; margin-top: 0.25rem; }
+
+  /* ===== TEAM ===== */
+  #team { background: var(--cream); }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .team-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 1px solid rgba(74,124,95,0.1);
+    transition: all 0.3s;
+  }
+  .team-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(26,58,42,0.1); }
+  .team-avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sage), var(--forest));
+    margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--cream);
+  }
+  .team-name {
+    font-weight: 600; font-size: 1rem;
+    color: var(--forest); margin-bottom: 0.25rem;
+  }
+  .team-role {
+    font-size: 0.78rem; color: var(--sage);
+    letter-spacing: 0.05em; text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .team-bio { font-size: 0.85rem; color: #777; line-height: 1.5; }
+
+  /* ===== SCHOLARSHIPS ===== */
+  #scholarships { background: var(--forest); }
+  #scholarships .section-title { color: var(--cream); }
+  #scholarships .section-label { color: var(--moss); }
+  #scholarships .section-sub { color: rgba(249,247,244,0.6); }
+  .scholarships-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem; margin-top: 3rem;
+  }
+  .scholarship-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(138,171,142,0.2);
+    border-radius: 16px; padding: 1.75rem;
+    transition: all 0.3s;
+  }
+  .scholarship-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(138,171,142,0.4);
+    transform: translateY(-4px);
+  }
+  .schol-tag {
+    display: inline-block;
+    background: rgba(138,171,142,0.15);
+    color: var(--moss);
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.25rem 0.75rem; border-radius: 10px;
+    margin-bottom: 0.75rem;
+  }
+  .schol-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .schol-amount {
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .schol-desc { font-size: 0.85rem; color: rgba(249,247,244,0.55); line-height: 1.5; margin-bottom: 1rem; }
+  .schol-deadline { font-size: 0.75rem; color: rgba(249,247,244,0.35); }
+  .schol-link {
+    display: inline-block; margin-top: 1rem;
+    color: var(--moss); font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(138,171,142,0.3);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .schol-link:hover { color: var(--cream); }
+  .coming-soon-banner {
+    text-align: center; padding: 3rem;
+    border: 1px dashed rgba(138,171,142,0.3);
+    border-radius: 16px; margin-top: 1.5rem;
+    color: rgba(249,247,244,0.4);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+  }
+
+  /* ===== OPPORTUNITIES ===== */
+  #opportunities { background: var(--white); }
+  .opp-tabs {
+    display: flex; gap: 0.5rem; margin: 2rem 0;
+    border-bottom: 1px solid rgba(74,124,95,0.15);
+    padding-bottom: 0;
+  }
+  .opp-tab {
+    padding: 0.6rem 1.25rem;
+    font-size: 0.85rem; font-weight: 600;
+    color: #999; cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+    background: none; border-left: none; border-right: none; border-top: none;
+  }
+  .opp-tab.active { color: var(--forest); border-bottom-color: var(--sage); }
+  .opp-tab:hover { color: var(--sage); }
+  .opp-panel { display: none; }
+  .opp-panel.active { display: block; }
+  .opp-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem; padding-top: 1.5rem;
+  }
+  .opp-card {
+    border: 1px solid rgba(74,124,95,0.12);
+    border-radius: 16px; padding: 1.5rem;
+    background: var(--cream);
+    transition: all 0.25s;
+  }
+  .opp-card:hover { border-color: var(--sage); box-shadow: 0 8px 24px rgba(26,58,42,0.08); }
+  .opp-org { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.4rem; }
+  .opp-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--forest); margin-bottom: 0.4rem; }
+  .opp-meta { font-size: 0.8rem; color: #888; margin-bottom: 0.75rem; }
+  .opp-desc { font-size: 0.85rem; color: #666; line-height: 1.55; }
+  .opp-cta {
+    display: inline-block; margin-top: 1rem;
+    background: var(--forest); color: var(--cream);
+    border: none; border-radius: 20px; padding: 0.45rem 1rem;
+    font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .opp-cta:hover { background: var(--sage); }
+
+  /* ===== JOBS ===== */
+  #jobs { background: var(--cream); }
+  .jobs-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem; margin-top: 2.5rem;
+  }
+  .job-card {
+    background: var(--white);
+    border: 1px solid rgba(74,124,95,0.1);
+    border-radius: 16px; padding: 1.5rem;
+    transition: all 0.25s;
+  }
+  .job-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,58,42,0.1); }
+  .job-logo {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--mist);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: var(--sage); font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+  .job-company { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); }
+  .job-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--forest); margin: 0.25rem 0; }
+  .job-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0.6rem 0; }
+  .job-tag {
+    background: var(--mist); color: var(--sage);
+    font-size: 0.7rem; font-weight: 500;
+    padding: 0.2rem 0.6rem; border-radius: 8px;
+  }
+  .job-pay { font-size: 0.85rem; color: #777; margin-bottom: 0.5rem; }
+  .job-desc { font-size: 0.82rem; color: #888; line-height: 1.5; }
+
+  /* ===== NEWSLETTER ===== */
+  #newsletter { background: var(--forest); }
+  .newsletter-inner {
+    max-width: 680px; margin: 0 auto; text-align: center;
+  }
+  #newsletter .section-title { color: var(--cream); }
+  #newsletter .section-label { color: var(--moss); }
+  .newsletter-sub {
+    color: rgba(249,247,244,0.6);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; line-height: 1.6;
+    margin: 0.75rem 0 2.5rem;
+  }
+  .newsletter-form {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(138,171,142,0.2);
+    border-radius: 24px; padding: 2.5rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-field {
+    display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem;
+  }
+  .form-field label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--moss);
+  }
+  .form-field input, .form-field select {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(138,171,142,0.2);
+    border-radius: 10px; padding: 0.75rem 1rem;
+    color: var(--cream); font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-field input::placeholder { color: rgba(249,247,244,0.25); }
+  .form-field input:focus, .form-field select:focus { border-color: var(--sage); }
+  .form-field select option { background: var(--forest); }
+  .checkboxes {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0.5rem; margin-bottom: 1.5rem;
+  }
+  .checkbox-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.85rem; color: rgba(249,247,244,0.7);
+    cursor: pointer;
+  }
+  .checkbox-item input[type="checkbox"] {
+    accent-color: var(--sage); width: 16px; height: 16px;
+  }
+  .submit-btn {
+    width: 100%;
+    background: var(--cream); color: var(--forest);
+    border: none; border-radius: 12px;
+    padding: 1rem; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.01em;
+  }
+  .submit-btn:hover { background: var(--gold); }
+  .form-note {
+    font-size: 0.75rem; color: rgba(249,247,244,0.3);
+    margin-top: 1rem;
+  }
+  .success-msg {
+    display: none;
+    padding: 1rem; border-radius: 10px;
+    background: rgba(138,171,142,0.15);
+    border: 1px solid rgba(138,171,142,0.3);
+    color: var(--moss); text-align: center;
+    margin-top: 1rem; font-weight: 500;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--black); color: rgba(249,247,244,0.5);
+    padding: 3rem 2rem; text-align: center;
+  }
+  .footer-inner { max-width: 900px; margin: 0 auto; }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .footer-tagline {
+    font-size: 0.85rem; margin-bottom: 1.5rem;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem;
+  }
+  .footer-links {
+    display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    list-style: none;
+  }
+  .footer-links a {
+    color: rgba(249,247,244,0.4); text-decoration: none; font-size: 0.82rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--moss); }
+  .footer-socials { display: flex; gap: 1rem; justify-content: center; margin-bottom: 1.5rem; }
+  .social-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid rgba(249,247,244,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(249,247,244,0.4); text-decoration: none; font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--sage); color: var(--moss); }
+  .footer-copy { font-size: 0.75rem; }
+  .est { color: rgba(249,247,244,0.2); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .mission-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .checkboxes { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-title { font-size: 2.5rem; }
+  }
+
+  /* scroll animations */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="scrollTo({top:0,behavior:'smooth'})">PNW <span>Pathways</span></div>
+  <ul class="nav-links">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#scholarships">Scholarships</a></li>
+    <li><a href="#opportunities">Opportunities</a></li>
+    <li><a href="#jobs">Jobs</a></li>
+    <li><a href="#newsletter" class="nav-cta">Newsletter</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <p class="hero-eyebrow">Est. 2026 · Pacific Northwest</p>
+  <div class="logo-circle">
+    <div class="logo-circle-inner">
+      <span class="pnw">PNW</span>
+      <span class="x">×</span>
+      <span class="pathways">Pathways</span>
+    </div>
+  </div>
+  <h1 class="hero-title">Every Student<br>Deserves a <em>Pathway</em></h1>
+  <p class="hero-sub">Connecting underrepresented and underprivileged students with scholarships, internships, mentorship, and careers across the Pacific Northwest.</p>
+  <div class="hero-badges">
+    <span class="badge">Scholarships</span>
+    <span class="badge">Consulting</span>
+    <span class="badge">Mentoring</span>
+    <span class="badge">Equal Opportunity for All</span>
+  </div>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('newsletter').scrollIntoView({behavior:'smooth'})">Join Our Newsletter</button>
+    <button class="btn-outline" onclick="document.getElementById('mission').scrollIntoView({behavior:'smooth'})">Learn More</button>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="container">
+    <p class="section-label fade-up">Our Purpose</p>
+    <h2 class="section-title fade-up">A Bridge to Opportunity</h2>
+    <div class="mission-grid">
+      <div class="fade-up">
+        <blockquote class="mission-quote">
+          "Our mission at PNW Pathways is to be a bridge connecting underprivileged and unrepresented students to opportunities that can help them find their true passion and claim unclaimed scholarships."
+        </blockquote>
+        <p style="margin-top:1.5rem;font-size:0.85rem;color:#888;">We believe that where you come from should never determine where you can go. PNW Pathways exists to make sure every student in the Pacific Northwest has access to the resources, mentors, and opportunities they need to thrive.</p>
+        <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="mailto:pathwaysinnovation@gmail.com" style="color:var(--sage);font-size:0.85rem;font-weight:500;text-decoration:none;">✉ pathwaysinnovation@gmail.com</a>
+          <a href="https://instagram.com/pnw.pathways" target="_blank" style="color:var(--sage);font-size:0.85rem;font-weight:500;text-decoration:none;">📸 @pnw.pathways</a>
+        </div>
+      </div>
+      <div class="mission-stats fade-up">
+        <div class="stat-card">
+          <div class="stat-number">$1B+</div>
+          <div class="stat-label">Unclaimed scholarships annually nationwide</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">40%</div>
+          <div class="stat-label">Of eligible students never apply for aid</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">PNW</div>
+          <div class="stat-label">Serving the Pacific Northwest community</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2026</div>
+          <div class="stat-label">Founded with a mission for equal access</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <p class="section-label fade-up">The People Behind the Mission</p>
+    <h2 class="section-title fade-up">Meet Our Team</h2>
+    <p class="section-sub fade-up">We're students, educators, and community advocates united by one belief: every young person deserves a fair shot.</p>
+    <div class="team-grid">
+      <div class="team-card fade-up">
+        <div class="team-avatar">F</div>
+        <div class="team-name">Founder</div>
+        <div class="team-role">Executive Director</div>
+        <div class="team-bio">Visionary behind PNW Pathways, dedicated to dismantling barriers for underrepresented students across the Pacific Northwest.</div>
+      </div>
+      <div class="team-card fade-up">
+        <div class="team-avatar">S</div>
+        <div class="team-name">Scholarship Lead</div>
+        <div class="team-role">Scholarship Coordinator</div>
+        <div class="team-bio">Researches and curates scholarship opportunities, ensuring no eligible student misses out on financial support.</div>
+      </div>
+      <div class="team-card fade-up">
+        <div class="team-avatar">M</div>
+        <div class="team-name">Mentor Coordinator</div>
+        <div class="team-role">Mentorship Program</div>
+        <div class="team-bio">Connects students with mentors who have walked similar paths, providing guidance and professional insight.</div>
+      </div>
+      <div class="team-card fade-up">
+        <div class="team-avatar">O</div>
+        <div class="team-name">Outreach Lead</div>
+        <div class="team-role">Community Relations</div>
+        <div class="team-bio">Builds partnerships with schools, organizations, and businesses to expand our reach and impact across the PNW.</div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:2rem;color:#aaa;font-size:0.85rem;font-style:italic;">Team bios will be updated as our organization grows. Interested in joining? <a href="mailto:pathwaysinnovation@gmail.com" style="color:var(--sage);">Reach out to us.</a></p>
+  </div>
+</section>
+
+<!-- SCHOLARSHIPS -->
+<section id="scholarships">
+  <div class="container">
+    <p class="section-label fade-up">Financial Support</p>
+    <h2 class="section-title fade-up">Scholarships</h2>
+    <p class="section-sub fade-up">We actively research and surface scholarships that often go unclaimed. Check back regularly — new opportunities are added as we find them.</p>
+    <div class="scholarships-grid">
+      <div class="scholarship-card fade-up">
+        <span class="schol-tag">STEM</span>
+        <div class="schol-name">WA State Opportunity Scholarship</div>
+        <div class="schol-amount">Up to $15,000</div>
+        <div class="schol-desc">For WA residents pursuing STEM or healthcare fields at eligible WA colleges. Preference given to first-generation students.</div>
+        <div class="schol-deadline">📅 Deadline: February annually</div>
+        <a href="https://waopportunityscholarship.org" target="_blank" class="schol-link">Apply Now →</a>
+      </div>
+      <div class="scholarship-card fade-up">
+        <span class="schol-tag">General</span>
+        <div class="schol-name">Seattle Foundation Scholarship</div>
+        <div class="schol-amount">Varies</div>
+        <div class="schol-desc">Multiple scholarships for underrepresented students in the greater Seattle area pursuing higher education.</div>
+        <div class="schol-deadline">📅 Deadline: Varies by fund</div>
+        <a href="https://seattlefoundation.org" target="_blank" class="schol-link">Learn More →</a>
+      </div>
+      <div class="scholarship-card fade-up">
+        <span class="schol-tag">First Gen</span>
+        <div class="schol-name">Gates Scholarship</div>
+        <div class="schol-amount">Full Cost of Attendance</div>
+        <div class="schol-desc">For high-achieving, low-income minority students planning to attend college. One of the most comprehensive awards available.</div>
+        <div class="schol-deadline">📅 Deadline: September annually</div>
+        <a href="https://thegatesscholarship.org" target="_blank" class="schol-link">Apply Now →</a>
+      </div>
+    </div>
+    <div class="coming-soon-banner fade-up">
+      More scholarships are being researched and added continuously. Sign up for our newsletter to be notified the moment new opportunities are listed.
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITIES -->
+<section id="opportunities">
+  <div class="container">
+    <p class="section-label fade-up">Explore & Experience</p>
+    <h2 class="section-title fade-up">Internships & Tours</h2>
+    <p class="section-sub fade-up">Hands-on experiences open doors. Browse internship programs and campus/workplace tours tailored for underrepresented students.</p>
+    <div class="opp-tabs fade-up">
+      <button class="opp-tab active" onclick="switchTab('internships', this)">Internships</button>
+      <button class="opp-tab" onclick="switchTab('tours', this)">Campus & Workplace Tours</button>
+    </div>
+    <div id="internships" class="opp-panel active">
+      <div class="opp-grid">
+        <div class="opp-card fade-up">
+          <div class="opp-org">Microsoft</div>
+          <div class="opp-title">LEAP Internship Program</div>
+          <div class="opp-meta">📍 Redmond, WA · Paid · 12 weeks</div>
+          <div class="opp-desc">Designed for career-changers and underrepresented candidates. Coding experience in software engineering roles.</div>
+          <a href="https://careers.microsoft.com" target="_blank" class="opp-cta">View Program →</a>
+        </div>
+        <div class="opp-card fade-up">
+          <div class="opp-org">Amazon</div>
+          <div class="opp-title">Amazon Future Engineer</div>
+          <div class="opp-meta">📍 Seattle, WA · Paid · Summer</div>
+          <div class="opp-desc">Paid internships and scholarships for high school and college students from underserved communities interested in computer science.</div>
+          <a href="https://amazonfutureengineer.com" target="_blank" class="opp-cta">View Program →</a>
+        </div>
+        <div class="opp-card fade-up">
+          <div class="opp-org">City of Seattle</div>
+          <div class="opp-title">Summer Youth Employment</div>
+          <div class="opp-meta">📍 Seattle, WA · Paid · Ages 16–24</div>
+          <div class="opp-desc">Paid work experience across city departments for young people in Seattle, with priority for youth from low-income families.</div>
+          <a href="https://seattle.gov" target="_blank" class="opp-cta">View Program →</a>
+        </div>
+        <div class="opp-card fade-up">
+          <div class="opp-org">Boeing</div>
+          <div class="opp-title">Intern & Co-op Program</div>
+          <div class="opp-meta">📍 Renton, WA · Paid · Year-round</div>
+          <div class="opp-desc">Engineering, business, and tech internships with one of the Pacific Northwest's largest employers. Diverse candidates encouraged.</div>
+          <a href="https://boeing.com/careers" target="_blank" class="opp-cta">View Program →</a>
+        </div>
+      </div>
+    </div>
+    <div id="tours" class="opp-panel">
+      <div class="opp-grid">
+        <div class="opp-card fade-up">
+          <div class="opp-org">University of Washington</div>
+          <div class="opp-title">Husky Experience Preview</div>
+          <div class="opp-meta">📍 Seattle, WA · Free · Ongoing</div>
+          <div class="opp-desc">Campus tours and info sessions tailored for first-generation and underrepresented prospective students.</div>
+          <a href="https://admit.washington.edu" target="_blank" class="opp-cta">Book Tour →</a>
+        </div>
+        <div class="opp-card fade-up">
+          <div class="opp-org">Google Seattle</div>
+          <div class="opp-title">Tech Workplace Visit</div>
+          <div class="opp-meta">📍 South Lake Union, Seattle · Free</div>
+          <div class="opp-desc">Arranged visits to Google's Seattle office for underrepresented student groups. Contact us to help coordinate.</div>
+          <a href="mailto:pathwaysinnovation@gmail.com" class="opp-cta">Request Tour →</a>
+        </div>
+        <div class="opp-card fade-up">
+          <div class="opp-org">WSU Pullman</div>
+          <div class="opp-title">Cougar Preview Days</div>
+          <div class="opp-meta">📍 Pullman, WA · Free</div>
+          <div class="opp-desc">Washington State University campus visit days with special programming for underrepresented prospective students.</div>
+          <a href="https://admissions.wsu.edu" target="_blank" class="opp-cta">Book Tour →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section id="jobs">
+  <div class="container">
+    <p class="section-label fade-up">Local Employment</p>
+    <h2 class="section-title fade-up">Jobs in the Area</h2>
+    <p class="section-sub fade-up">Entry-level and part-time opportunities from employers in the Pacific Northwest who value diverse talent.</p>
+    <div class="jobs-grid">
+      <div class="job-card fade-up">
+        <div class="job-logo">🏪</div>
+        <div class="job-company">REI Co-op</div>
+        <div class="job-title">Retail Sales Specialist</div>
+        <div class="job-tags">
+          <span class="job-tag">Part-time</span>
+          <span class="job-tag">Entry-level</span>
+          <span class="job-tag">Seattle</span>
+        </div>
+        <div class="job-pay">💰 $18–$21/hr + benefits</div>
+        <div class="job-desc">Customer-facing role in outdoor retail. Great for students. Flexible scheduling and employee discounts.</div>
+      </div>
+      <div class="job-card fade-up">
+        <div class="job-logo">💻</div>
+        <div class="job-company">T-Mobile</div>
+        <div class="job-title">Customer Experience Associate</div>
+        <div class="job-tags">
+          <span class="job-tag">Full-time</span>
+          <span class="job-tag">Entry-level</span>
+          <span class="job-tag">PNW</span>
+        </div>
+        <div class="job-pay">💰 $17–$20/hr + commission</div>
+        <div class="job-desc">Help customers in retail stores. Training provided. Growth opportunities within a large, diverse company.</div>
+      </div>
+      <div class="job-card fade-up">
+        <div class="job-logo">🏥</div>
+        <div class="job-company">UW Medicine</div>
+        <div class="job-title">Patient Services Representative</div>
+        <div class="job-tags">
+          <span class="job-tag">Full-time</span>
+          <span class="job-tag">Healthcare</span>
+          <span class="job-tag">Seattle</span>
+        </div>
+        <div class="job-pay">💰 $20–$24/hr</div>
+        <div class="job-desc">Front-desk and administrative role within a leading healthcare system. Great entry point for healthcare careers.</div>
+      </div>
+      <div class="job-card fade-up">
+        <div class="job-logo">🍃</div>
+        <div class="job-company">Starbucks</div>
+        <div class="job-title">Barista / Shift Supervisor</div>
+        <div class="job-tags">
+          <span class="job-tag">Flexible</span>
+          <span class="job-tag">Entry-level</span>
+          <span class="job-tag">Multiple Locations</span>
+        </div>
+        <div class="job-pay">💰 $17–$22/hr + college tuition benefit</div>
+        <div class="job-desc">Starbucks offers full tuition coverage through ASU Online for all partners (employees). Excellent for students.</div>
+      </div>
+      <div class="job-card fade-up">
+        <div class="job-logo">📦</div>
+        <div class="job-company">Amazon</div>
+        <div class="job-title">Fulfillment Associate</div>
+        <div class="job-tags">
+          <span class="job-tag">Full-time</span>
+          <span class="job-tag">Physical</span>
+          <span class="job-tag">Kent / Renton</span>
+        </div>
+        <div class="job-pay">💰 $18–$22/hr + benefits from day 1</div>
+        <div class="job-desc">Warehouse and logistics roles with immediate benefits, including career choice tuition program and health insurance.</div>
+      </div>
+      <div class="job-card fade-up">
+        <div class="job-logo">🎓</div>
+        <div class="job-company">Seattle Public Schools</div>
+        <div class="job-title">Paraeducator / Tutor</div>
+        <div class="job-tags">
+          <span class="job-tag">Part-time</span>
+          <span class="job-tag">Education</span>
+          <span class="job-tag">Seattle</span>
+        </div>
+        <div class="job-pay">💰 $19–$23/hr</div>
+        <div class="job-desc">Support teachers in classrooms across Seattle. No degree required. Make a difference while earning income.</div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:2.5rem;font-size:0.85rem;color:#aaa;">Job listings are curated periodically. For the most current openings, <a href="mailto:pathwaysinnovation@gmail.com" style="color:var(--sage);">email us</a> or follow us on Instagram <a href="https://instagram.com/pnw.pathways" target="_blank" style="color:var(--sage);">@pnw.pathways</a>.</p>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="newsletter-inner">
+    <p class="section-label fade-up">Stay in the Loop</p>
+    <h2 class="section-title fade-up">Join the Newsletter</h2>
+    <p class="newsletter-sub fade-up">Get scholarships, internships, job postings, and mentorship opportunities delivered directly to your inbox — before deadlines pass.</p>
+    <div class="newsletter-form fade-up">
+      <div class="form-row">
+        <div class="form-field">
+          <label>First Name</label>
+          <input type="text" id="firstName" placeholder="Your first name">
+        </div>
+        <div class="form-field">
+          <label>Last Name</label>
+          <input type="text" id="lastName" placeholder="Your last name">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="your@email.com">
+      </div>
+      <div class="form-field">
+        <label>School / Grade Level</label>
+        <select id="gradeLevel">
+          <option value="" disabled selected>Select your level</option>
+          <option>Middle School (6–8th)</option>
+          <option>High School Freshman (9th)</option>
+          <option>High School Sophomore (10th)</option>
+          <option>High School Junior (11th)</option>
+          <option>High School Senior (12th)</option>
+          <option>College / University Student</option>
+          <option>Parent / Guardian</option>
+          <option>Educator / Counselor</option>
+          <option>Community Member</option>
+        </select>
+      </div>
+      <p style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--moss);margin-bottom:0.75rem;">I'm interested in:</p>
+      <div class="checkboxes">
+        <label class="checkbox-item"><input type="checkbox" checked> Scholarships</label>
+        <label class="checkbox-item"><input type="checkbox" checked> Internships</label>
+        <label class="checkbox-item"><input type="checkbox"> Campus Tours</label>
+        <label class="checkbox-item"><input type="checkbox"> Job Opportunities</label>
+        <label class="checkbox-item"><input type="checkbox"> Mentorship</label>
+        <label class="checkbox-item"><input type="checkbox"> Consulting & Advice</label>
+      </div>
+      <button class="submit-btn" onclick="submitForm()">Subscribe to Newsletter →</button>
+      <p class="form-note">We respect your privacy. No spam, ever. Unsubscribe at any time.</p>
+      <div class="success-msg" id="successMsg">🎉 You're on the list! Welcome to PNW Pathways. Check your email for confirmation.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">PNW Pathways</div>
+    <div class="footer-tagline">Equal Opportunity for All · Est. 2026</div>
+    <ul class="footer-links">
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#scholarships">Scholarships</a></li>
+      <li><a href="#opportunities">Opportunities</a></li>
+      <li><a href="#jobs">Jobs</a></li>
+      <li><a href="#newsletter">Newsletter</a></li>
+      <li><a href="mailto:pathwaysinnovation@gmail.com">Contact</a></li>
+    </ul>
+    <div class="footer-socials">
+      <a href="https://instagram.com/pnw.pathways" target="_blank" class="social-btn" title="Instagram">IG</a>
+      <a href="mailto:pathwaysinnovation@gmail.com" class="social-btn" title="Email">✉</a>
+    </div>
+    <div class="footer-copy">© 2026 PNW Pathways. <span class="est">All rights reserved. Scholarships · Consulting · Mentoring.</span></div>
+  </div>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Tab switching
+  function switchTab(id, btn) {
+    document.querySelectorAll('.opp-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.opp-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Newsletter form
+  function submitForm() {
+    const email = document.getElementById('email').value;
+    const firstName = document.getElementById('firstName').value;
+    if (!email || !firstName) { alert('Please fill in at least your first name and email.'); return; }
+    if (!email.includes('@')) { alert('Please enter a valid email address.'); return; }
+    document.getElementById('successMsg').style.display = 'block';
+    document.querySelector('.submit-btn').textContent = '✓ Subscribed!';
+    document.querySelector('.submit-btn').style.background = 'var(--moss)';
+    document.querySelector('.submit-btn').disabled = true;
+    // In production, this would POST to a backend or Mailchimp/Buttondown API
+  }
+</script>
+</body>
+</html>
