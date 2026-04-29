@@ -142,7 +142,8 @@
 
   --app-font-sans: 'DM Sans', sans-serif;
   --app-font-serif: 'Playfair Display', serif;
-  --app-font-mono: 'Cormorant Garamond', serif;
+  --app-font-mono: 'Lora', Georgia, serif;
+  --app-font-body-serif: 'Lora', Georgia, serif;
   
   --radius: .5rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);

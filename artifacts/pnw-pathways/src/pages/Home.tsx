@@ -27,8 +27,10 @@ import {
   FormLabel,
   FormMessage
 } from "@/components/ui/form";
-import { MapPin, Mail, Instagram, Calendar, DollarSign, ShoppingBag, Laptop, HeartPulse, Coffee, Package, GraduationCap } from "lucide-react";
+import { MapPin, Mail, Instagram, DollarSign, ShoppingBag, Laptop, HeartPulse, Coffee, Package, GraduationCap, ArrowRight } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Link } from "wouter";
+import { SCHOLARSHIP_CATEGORIES } from "@/data/scholarships";
 
 const formSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
@@ -113,7 +115,7 @@ export default function Home() {
           Every Student<br/>Deserves a <em className="italic text-pnw-moss">Pathway</em>
         </h1>
 
-        <p className="font-mono text-lg text-pnw-cream/65 max-w-[520px] leading-relaxed mx-auto mb-10 z-10 font-light">
+        <p className="text-[1.15rem] text-pnw-cream/75 max-w-[560px] leading-[1.65] mx-auto mb-10 z-10" style={{ fontFamily: "var(--app-font-body-serif)" }}>
           Connecting underrepresented and underprivileged students with scholarships, internships, mentorship, and careers across the Pacific Northwest.
         </p>
 
@@ -155,10 +157,10 @@ export default function Home() {
           
           <div className="grid md:grid-cols-2 gap-10 md:gap-20 items-center mt-12">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp}>
-              <blockquote className="font-mono text-2xl font-light italic text-pnw-forest leading-relaxed border-l-4 border-pnw-sage pl-6">
+              <blockquote className="text-[1.5rem] italic text-pnw-forest leading-[1.55] border-l-4 border-pnw-sage pl-6" style={{ fontFamily: "var(--app-font-body-serif)", fontWeight: 500 }}>
                 "Our mission at PNW Pathways is to be a bridge connecting underprivileged and unrepresented students to opportunities that can help them find their true passion and claim unclaimed scholarships."
               </blockquote>
-              <p className="mt-6 text-[0.85rem] text-[#888] leading-relaxed">
+              <p className="mt-6 text-[1.05rem] text-[#555] leading-[1.7]" style={{ fontFamily: "var(--app-font-body-serif)" }}>
                 We believe that where you come from should never determine where you can go. PNW Pathways exists to make sure every student in the Pacific Northwest has access to the resources, mentors, and opportunities they need to thrive.
               </p>
               <div className="mt-8 flex gap-6 flex-wrap">
@@ -202,7 +204,7 @@ export default function Home() {
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="font-serif text-[clamp(2rem,4vw,3rem)] font-bold leading-tight text-pnw-forest tracking-tight mb-4">
             Meet Our Team
           </motion.h2>
-          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="font-mono text-[1.15rem] text-[#555] max-w-[600px] leading-[1.7]">
+          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="text-[1.15rem] text-[#555] max-w-[600px] leading-[1.75]" style={{ fontFamily: "var(--app-font-body-serif)" }}>
             We're students, educators, and community advocates united by one belief: every young person deserves a fair shot.
           </motion.p>
 
@@ -232,13 +234,13 @@ export default function Home() {
                 </div>
                 <div className="font-semibold text-pnw-forest mb-1">{member.name}</div>
                 <div className="text-[0.78rem] text-pnw-sage tracking-wider uppercase mb-3">{member.role}</div>
-                <div className="text-[0.85rem] text-[#777] leading-relaxed">{member.bio}</div>
+                <div className="text-[0.95rem] text-[#666] leading-[1.6]" style={{ fontFamily: "var(--app-font-body-serif)" }}>{member.bio}</div>
               </motion.div>
             ))}
           </div>
           
-          <p className="text-center mt-8 text-[#aaa] text-[0.85rem] font-mono italic">
-            Team bios will be updated as our organization grows. Interested in joining? <a href="mailto:pathwaysinnovation@gmail.com" className="text-pnw-sage hover:underline">Reach out to us.</a>
+          <p className="text-center mt-8 text-[#888] text-[0.95rem] italic" style={{ fontFamily: "var(--app-font-body-serif)" }}>
+            Team bios will be updated as our organization grows. Interested in joining? <a href="mailto:pathwaysinnovation@gmail.com" className="text-pnw-sage hover:underline not-italic font-medium">Reach out to us.</a>
           </p>
         </div>
       </section>
@@ -252,58 +254,59 @@ export default function Home() {
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="font-serif text-[clamp(2rem,4vw,3rem)] font-bold leading-tight mb-4 text-pnw-cream">
             Scholarships
           </motion.h2>
-          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="font-mono text-[1.15rem] text-pnw-cream/60 max-w-[600px] leading-[1.7]">
-            We actively research and surface scholarships that often go unclaimed. Check back regularly — new opportunities are added as we find them.
+          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="text-[1.15rem] text-pnw-cream/75 max-w-[640px] leading-[1.75]" style={{ fontFamily: "var(--app-font-body-serif)" }}>
+            We actively research and surface scholarships that often go unclaimed — organized by career field so you can find what fits your future. Click a field to see every opportunity we've curated.
           </motion.p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
-            {[
-              {
-                tag: "STEM",
-                name: "WA State Opportunity Scholarship",
-                amount: "Up to $15,000",
-                desc: "For WA residents pursuing STEM or healthcare fields at eligible WA colleges. Preference given to first-generation students.",
-                deadline: "February annually",
-                link: "https://waopportunityscholarship.org"
-              },
-              {
-                tag: "General",
-                name: "Seattle Foundation Scholarship",
-                amount: "Varies",
-                desc: "Multiple scholarships for underrepresented students in the greater Seattle area pursuing higher education.",
-                deadline: "Varies by fund",
-                link: "https://seattlefoundation.org"
-              },
-              {
-                tag: "First Gen",
-                name: "Gates Scholarship",
-                amount: "Full Cost of Attendance",
-                desc: "For high-achieving, low-income minority students planning to attend college. One of the most comprehensive awards available.",
-                deadline: "September annually",
-                link: "https://thegatesscholarship.org"
-              }
-            ].map((schol, idx) => (
-              <motion.div key={idx} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} 
-                className="bg-white/5 border border-pnw-moss/20 rounded-2xl p-7 transition-all duration-300 hover:bg-white/10 hover:border-pnw-moss/40 hover:-translate-y-1">
-                <span className="inline-block bg-pnw-moss/15 text-pnw-moss text-[0.7rem] font-semibold tracking-wider uppercase px-3 py-1 rounded-full mb-3">
-                  {schol.tag}
-                </span>
-                <div className="font-serif text-[1.15rem] font-bold text-pnw-cream mb-2">{schol.name}</div>
-                <div className="text-[1.4rem] font-bold text-pnw-gold mb-2">{schol.amount}</div>
-                <div className="text-[0.85rem] text-pnw-cream/55 leading-relaxed mb-4">{schol.desc}</div>
-                <div className="flex items-center gap-2 text-[0.75rem] text-pnw-cream/35 mb-4">
-                  <Calendar className="w-3.5 h-3.5" /> Deadline: {schol.deadline}
-                </div>
-                <a href={schol.link} target="_blank" rel="noopener noreferrer" className="inline-block text-pnw-moss text-[0.82rem] font-semibold tracking-wide border-b border-pnw-moss/30 pb-0.5 hover:text-pnw-cream transition-colors">
-                  Apply Now →
-                </a>
-              </motion.div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+            {SCHOLARSHIP_CATEGORIES.map((cat, idx) => {
+              const CIcon = cat.icon;
+              const totalAmount = cat.scholarships.length;
+              return (
+                <motion.div
+                  key={cat.slug}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: "-80px" }}
+                  variants={fadeUp}
+                  custom={idx}
+                >
+                  <Link
+                    href={`/scholarships/${cat.slug}`}
+                    className="group block h-full bg-white/5 border border-pnw-moss/20 rounded-2xl p-6 transition-all duration-300 hover:bg-white/10 hover:border-pnw-moss/45 hover:-translate-y-1"
+                    data-testid={`link-category-${cat.slug}`}
+                  >
+                    <div className="flex items-start justify-between mb-5">
+                      <div className="w-12 h-12 rounded-xl bg-pnw-moss/15 border border-pnw-moss/25 flex items-center justify-center text-pnw-moss group-hover:bg-pnw-gold/20 group-hover:border-pnw-gold/40 group-hover:text-pnw-gold transition-colors">
+                        <CIcon className="w-6 h-6" />
+                      </div>
+                      <span className="text-[0.7rem] font-semibold tracking-wider uppercase text-pnw-moss/70 mt-2">
+                        {totalAmount} listed
+                      </span>
+                    </div>
+                    <div className="font-serif text-[1.2rem] font-bold text-pnw-cream mb-2 leading-snug">
+                      {cat.name}
+                    </div>
+                    <p
+                      className="text-[0.95rem] text-pnw-cream/60 leading-snug mb-5"
+                      style={{ fontFamily: "var(--app-font-body-serif)" }}
+                    >
+                      {cat.short}
+                    </p>
+                    <div className="inline-flex items-center gap-1.5 text-pnw-moss text-[0.82rem] font-semibold border-b border-pnw-moss/30 pb-0.5 group-hover:text-pnw-gold group-hover:border-pnw-gold/40 transition-colors">
+                      Explore field
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                  </Link>
+                </motion.div>
+              );
+            })}
           </div>
-          
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} 
-            className="text-center p-12 border border-dashed border-pnw-moss/30 rounded-2xl mt-6 text-pnw-cream/40 font-mono italic text-[1.1rem]">
-            More scholarships are being researched and added continuously. Sign up for our newsletter to be notified the moment new opportunities are listed.
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp}
+            className="text-center p-10 border border-dashed border-pnw-moss/30 rounded-2xl mt-8 text-pnw-cream/55 italic text-[1.05rem] leading-relaxed"
+            style={{ fontFamily: "var(--app-font-body-serif)" }}>
+            New scholarships are added continuously. <button onClick={() => scrollTo('newsletter')} className="not-italic font-semibold text-pnw-moss hover:text-pnw-gold underline-offset-4 hover:underline transition-colors">Sign up for the newsletter</button> to be notified the moment fresh opportunities go live.
           </motion.div>
         </div>
       </section>
@@ -317,7 +320,7 @@ export default function Home() {
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="font-serif text-[clamp(2rem,4vw,3rem)] font-bold leading-tight text-pnw-forest tracking-tight mb-4">
             Internships & Tours
           </motion.h2>
-          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="font-mono text-[1.15rem] text-[#555] max-w-[600px] leading-[1.7]">
+          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="text-[1.15rem] text-[#555] max-w-[640px] leading-[1.75]" style={{ fontFamily: "var(--app-font-body-serif)" }}>
             Hands-on experiences open doors. Browse internship programs and campus/workplace tours tailored for underrepresented students.
           </motion.p>
 
@@ -425,7 +428,7 @@ export default function Home() {
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="font-serif text-[clamp(2rem,4vw,3rem)] font-bold leading-tight text-pnw-forest tracking-tight mb-4">
             Jobs in the Area
           </motion.h2>
-          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="font-mono text-[1.15rem] text-[#555] max-w-[600px] leading-[1.7]">
+          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="text-[1.15rem] text-[#555] max-w-[640px] leading-[1.75]" style={{ fontFamily: "var(--app-font-body-serif)" }}>
             Entry-level and part-time opportunities from employers in the Pacific Northwest who value diverse talent.
           </motion.p>
 
@@ -503,7 +506,7 @@ export default function Home() {
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="font-serif text-[clamp(2rem,4vw,3rem)] font-bold leading-tight text-pnw-cream mb-3">
             Join the Newsletter
           </motion.h2>
-          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="font-mono text-[1.2rem] text-pnw-cream/60 leading-[1.6] mb-2">
+          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="text-[1.15rem] text-pnw-cream/70 leading-[1.7] mb-2" style={{ fontFamily: "var(--app-font-body-serif)" }}>
             Get scholarships, internships, job postings, and mentorship opportunities delivered directly to your inbox — before deadlines pass.
           </motion.p>
           {stats && stats.totalSubscribers > 0 && (
@@ -669,7 +672,7 @@ export default function Home() {
       <footer className="bg-pnw-black text-pnw-cream/50 py-16 px-8 text-center">
         <div className="max-w-[900px] mx-auto">
           <div className="font-serif text-[1.4rem] font-bold text-pnw-cream mb-2">PNW Pathways</div>
-          <div className="font-mono text-[1rem] italic mb-8">Equal Opportunity for All · Est. 2026</div>
+          <div className="text-[1rem] italic mb-8" style={{ fontFamily: "var(--app-font-body-serif)" }}>Equal Opportunity for All · Est. 2026</div>
           
           <ul className="flex gap-6 justify-center flex-wrap mb-8 list-none">
             <li><button onClick={() => scrollTo('mission')} className="text-[0.82rem] text-pnw-cream/40 hover:text-pnw-moss transition-colors">Mission</button></li>
