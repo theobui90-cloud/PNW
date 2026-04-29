@@ -31,6 +31,7 @@ import { MapPin, Mail, Instagram, DollarSign, ShoppingBag, Laptop, HeartPulse, C
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Link } from "wouter";
 import { SCHOLARSHIP_CATEGORIES } from "@/data/scholarships";
+import logoImg from "@/assets/pnw-logo.png";
 
 const formSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
@@ -96,50 +97,50 @@ export default function Home() {
       </nav>
 
       {/* HERO */}
-      <section id="home" className="min-h-[100dvh] bg-pnw-forest flex flex-col items-center justify-center text-center px-8 pt-24 pb-16 relative overflow-hidden">
+      <section id="home" className="min-h-[100dvh] bg-pnw-cream flex flex-col items-center justify-center text-center px-8 pt-28 pb-20 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none" style={{
-          background: 'radial-gradient(ellipse at 30% 60%, rgba(138,171,142,0.15) 0%, transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(201,168,76,0.08) 0%, transparent 50%)'
+          background: 'radial-gradient(ellipse at 50% 30%, rgba(26,58,42,0.05) 0%, transparent 70%)'
         }}></div>
-        
-        <p className="font-sans text-xs font-medium tracking-[0.2em] uppercase text-pnw-moss mb-6 relative">Est. 2026 · Pacific Northwest</p>
-        
-        <div className="w-[140px] h-[140px] rounded-full border-2 border-pnw-moss/30 flex items-center justify-center mx-auto mb-8 bg-white/5 relative">
-          <div className="font-serif text-pnw-cream text-center leading-none">
-            <span className="text-[2.2rem] font-black block">PNW</span>
-            <span className="text-[0.7rem] text-pnw-moss block my-0.5">×</span>
-            <span className="text-[0.95rem] font-bold block tracking-wider">Pathways</span>
-          </div>
-        </div>
 
-        <h1 className="font-serif text-clamp-hero font-black text-pnw-cream leading-[0.95] tracking-tight mb-6 relative z-10 text-[clamp(2.8rem,7vw,5.5rem)]">
-          Every Student<br/>Deserves a <em className="italic text-pnw-moss">Pathway</em>
-        </h1>
+        <motion.img
+          src={logoImg}
+          alt="PNW Pathways — Scholarships, Consulting, Mentoring · Equal Opportunity for All · Est. 2026"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+          className="w-[min(440px,82vw)] h-auto mb-10 relative z-10 select-none"
+          data-testid="img-hero-logo"
+        />
 
-        <p className="text-[1.15rem] text-pnw-cream/75 max-w-[560px] leading-[1.65] mx-auto mb-10 z-10" style={{ fontFamily: "var(--app-font-body-serif)" }}>
-          Connecting underrepresented and underprivileged students with scholarships, internships, mentorship, and careers across the Pacific Northwest.
-        </p>
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.25, ease: "easeOut" }}
+          className="text-[1.2rem] text-pnw-ink max-w-[620px] leading-[1.7] mx-auto mb-10 relative z-10"
+          style={{ fontFamily: "var(--app-font-body-serif)" }}
+        >
+          A Pacific Northwest non-profit connecting underrepresented and underprivileged students with scholarships, internships, mentorship, and careers.
+        </motion.p>
 
-        <div className="flex gap-3 justify-center flex-wrap mb-12 z-10">
-          <span className="border border-pnw-moss/40 rounded-full px-4 py-1.5 text-[0.78rem] font-medium text-pnw-moss tracking-wider uppercase">Scholarships</span>
-          <span className="border border-pnw-moss/40 rounded-full px-4 py-1.5 text-[0.78rem] font-medium text-pnw-moss tracking-wider uppercase">Consulting</span>
-          <span className="border border-pnw-moss/40 rounded-full px-4 py-1.5 text-[0.78rem] font-medium text-pnw-moss tracking-wider uppercase">Mentoring</span>
-          <span className="border border-pnw-moss/40 rounded-full px-4 py-1.5 text-[0.78rem] font-medium text-pnw-moss tracking-wider uppercase">Equal Opportunity for All</span>
-        </div>
-
-        <div className="flex gap-4 justify-center flex-wrap z-10">
-          <Button onClick={() => scrollTo('newsletter')} className="bg-pnw-cream text-pnw-forest hover:bg-pnw-gold rounded-full px-8 py-6 text-sm font-semibold tracking-wide transition-all shadow-none">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.45, ease: "easeOut" }}
+          className="flex gap-4 justify-center flex-wrap relative z-10"
+        >
+          <Button onClick={() => scrollTo('newsletter')} className="bg-pnw-forest text-pnw-cream hover:bg-pnw-sage rounded-full px-8 py-6 text-sm font-semibold tracking-wide transition-all shadow-none" data-testid="button-hero-newsletter">
             Join Our Newsletter
           </Button>
-          <Button onClick={() => scrollTo('mission')} variant="outline" className="bg-transparent text-pnw-cream border-pnw-cream/30 hover:border-pnw-moss hover:text-pnw-moss hover:bg-transparent rounded-full px-8 py-6 text-sm font-medium transition-all shadow-none">
+          <Button onClick={() => scrollTo('mission')} variant="outline" className="bg-transparent text-pnw-forest border-pnw-forest/30 hover:border-pnw-forest hover:text-pnw-forest hover:bg-pnw-forest/5 rounded-full px-8 py-6 text-sm font-medium transition-all shadow-none" data-testid="button-hero-learn-more">
             Learn More
           </Button>
-        </div>
+        </motion.div>
 
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-pnw-cream/30 text-[0.7rem] tracking-[0.15em] uppercase flex flex-col items-center gap-2">
-          <motion.div 
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-pnw-ink-soft text-[0.7rem] tracking-[0.15em] uppercase flex flex-col items-center gap-2 font-medium">
+          <motion.div
             animate={{ opacity: [0.3, 1, 0.3] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="w-[1px] h-10 bg-gradient-to-b from-pnw-moss/50 to-transparent"
+            className="w-[1px] h-10 bg-gradient-to-b from-pnw-forest/40 to-transparent"
           />
           Scroll
         </div>
@@ -160,7 +161,7 @@ export default function Home() {
               <blockquote className="text-[1.5rem] italic text-pnw-forest leading-[1.55] border-l-4 border-pnw-sage pl-6" style={{ fontFamily: "var(--app-font-body-serif)", fontWeight: 500 }}>
                 "Our mission at PNW Pathways is to be a bridge connecting underprivileged and unrepresented students to opportunities that can help them find their true passion and claim unclaimed scholarships."
               </blockquote>
-              <p className="mt-6 text-[1.05rem] text-[#555] leading-[1.7]" style={{ fontFamily: "var(--app-font-body-serif)" }}>
+              <p className="mt-6 text-[1.05rem] text-pnw-ink leading-[1.7]" style={{ fontFamily: "var(--app-font-body-serif)" }}>
                 We believe that where you come from should never determine where you can go. PNW Pathways exists to make sure every student in the Pacific Northwest has access to the resources, mentors, and opportunities they need to thrive.
               </p>
               <div className="mt-8 flex gap-6 flex-wrap">
@@ -176,19 +177,19 @@ export default function Home() {
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="grid grid-cols-2 gap-6">
               <div className="bg-pnw-cream rounded-2xl p-6 border border-pnw-sage/10">
                 <div className="font-serif text-4xl font-black text-pnw-forest leading-none">$1B+</div>
-                <div className="text-[0.8rem] text-[#888] mt-2">Unclaimed scholarships annually nationwide</div>
+                <div className="text-[0.85rem] text-pnw-ink-soft mt-2 font-medium">Unclaimed scholarships annually nationwide</div>
               </div>
               <div className="bg-pnw-cream rounded-2xl p-6 border border-pnw-sage/10">
                 <div className="font-serif text-4xl font-black text-pnw-forest leading-none">40%</div>
-                <div className="text-[0.8rem] text-[#888] mt-2">Of eligible students never apply for aid</div>
+                <div className="text-[0.85rem] text-pnw-ink-soft mt-2 font-medium">Of eligible students never apply for aid</div>
               </div>
               <div className="bg-pnw-cream rounded-2xl p-6 border border-pnw-sage/10">
                 <div className="font-serif text-4xl font-black text-pnw-forest leading-none">PNW</div>
-                <div className="text-[0.8rem] text-[#888] mt-2">Serving the Pacific Northwest community</div>
+                <div className="text-[0.85rem] text-pnw-ink-soft mt-2 font-medium">Serving the Pacific Northwest community</div>
               </div>
               <div className="bg-pnw-cream rounded-2xl p-6 border border-pnw-sage/10">
                 <div className="font-serif text-4xl font-black text-pnw-forest leading-none">2026</div>
-                <div className="text-[0.8rem] text-[#888] mt-2">Founded with a mission for equal access</div>
+                <div className="text-[0.85rem] text-pnw-ink-soft mt-2 font-medium">Founded with a mission for equal access</div>
               </div>
             </motion.div>
           </div>
@@ -204,7 +205,7 @@ export default function Home() {
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="font-serif text-[clamp(2rem,4vw,3rem)] font-bold leading-tight text-pnw-forest tracking-tight mb-4">
             Meet Our Team
           </motion.h2>
-          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="text-[1.15rem] text-[#555] max-w-[600px] leading-[1.75]" style={{ fontFamily: "var(--app-font-body-serif)" }}>
+          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="text-[1.15rem] text-pnw-ink max-w-[600px] leading-[1.75]" style={{ fontFamily: "var(--app-font-body-serif)" }}>
             We're students, educators, and community advocates united by one belief: every young person deserves a fair shot.
           </motion.p>
 
@@ -234,12 +235,12 @@ export default function Home() {
                 </div>
                 <div className="font-semibold text-pnw-forest mb-1">{member.name}</div>
                 <div className="text-[0.78rem] text-pnw-sage tracking-wider uppercase mb-3">{member.role}</div>
-                <div className="text-[0.95rem] text-[#666] leading-[1.6]" style={{ fontFamily: "var(--app-font-body-serif)" }}>{member.bio}</div>
+                <div className="text-[0.95rem] text-pnw-ink-soft leading-[1.6]" style={{ fontFamily: "var(--app-font-body-serif)" }}>{member.bio}</div>
               </motion.div>
             ))}
           </div>
           
-          <p className="text-center mt-8 text-[#888] text-[0.95rem] italic" style={{ fontFamily: "var(--app-font-body-serif)" }}>
+          <p className="text-center mt-8 text-pnw-ink-soft text-[0.95rem] italic" style={{ fontFamily: "var(--app-font-body-serif)" }}>
             Team bios will be updated as our organization grows. Interested in joining? <a href="mailto:pathwaysinnovation@gmail.com" className="text-pnw-sage hover:underline not-italic font-medium">Reach out to us.</a>
           </p>
         </div>
@@ -320,16 +321,16 @@ export default function Home() {
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="font-serif text-[clamp(2rem,4vw,3rem)] font-bold leading-tight text-pnw-forest tracking-tight mb-4">
             Internships & Tours
           </motion.h2>
-          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="text-[1.15rem] text-[#555] max-w-[640px] leading-[1.75]" style={{ fontFamily: "var(--app-font-body-serif)" }}>
+          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="text-[1.15rem] text-pnw-ink max-w-[640px] leading-[1.75]" style={{ fontFamily: "var(--app-font-body-serif)" }}>
             Hands-on experiences open doors. Browse internship programs and campus/workplace tours tailored for underrepresented students.
           </motion.p>
 
           <Tabs defaultValue="internships" className="mt-8">
             <TabsList className="bg-transparent border-b border-pnw-sage/15 w-full justify-start h-auto p-0 rounded-none mb-6">
-              <TabsTrigger value="internships" className="px-5 py-2.5 text-[0.85rem] font-semibold text-[#999] data-[state=active]:text-pnw-forest rounded-none border-b-2 border-transparent data-[state=active]:border-pnw-sage data-[state=active]:bg-transparent hover:text-pnw-sage transition-all data-[state=active]:shadow-none">
+              <TabsTrigger value="internships" className="px-5 py-2.5 text-[0.85rem] font-semibold text-pnw-ink-soft data-[state=active]:text-pnw-forest rounded-none border-b-2 border-transparent data-[state=active]:border-pnw-sage data-[state=active]:bg-transparent hover:text-pnw-sage transition-all data-[state=active]:shadow-none">
                 Internships
               </TabsTrigger>
-              <TabsTrigger value="tours" className="px-5 py-2.5 text-[0.85rem] font-semibold text-[#999] data-[state=active]:text-pnw-forest rounded-none border-b-2 border-transparent data-[state=active]:border-pnw-sage data-[state=active]:bg-transparent hover:text-pnw-sage transition-all data-[state=active]:shadow-none">
+              <TabsTrigger value="tours" className="px-5 py-2.5 text-[0.85rem] font-semibold text-pnw-ink-soft data-[state=active]:text-pnw-forest rounded-none border-b-2 border-transparent data-[state=active]:border-pnw-sage data-[state=active]:bg-transparent hover:text-pnw-sage transition-all data-[state=active]:shadow-none">
                 Campus & Workplace Tours
               </TabsTrigger>
             </TabsList>
@@ -366,10 +367,10 @@ export default function Home() {
                     className="border border-pnw-sage/15 rounded-2xl p-6 bg-pnw-cream transition-all duration-300 hover:border-pnw-sage hover:shadow-[0_8px_24px_rgba(26,58,42,0.08)] flex flex-col">
                     <div className="text-[0.72rem] font-semibold tracking-wider uppercase text-pnw-sage mb-1.5">{opp.org}</div>
                     <div className="font-serif text-[1.05rem] font-bold text-pnw-forest mb-1.5">{opp.title}</div>
-                    <div className="flex items-center gap-1.5 text-[0.8rem] text-[#888] mb-3">
+                    <div className="flex items-center gap-1.5 text-[0.8rem] text-pnw-ink-soft mb-3">
                       <MapPin className="w-3 h-3" /> {opp.meta}
                     </div>
-                    <div className="text-[0.85rem] text-[#666] leading-relaxed mb-4 flex-grow">{opp.desc}</div>
+                    <div className="text-[0.85rem] text-pnw-ink leading-relaxed mb-4 flex-grow">{opp.desc}</div>
                     <a href={opp.link} target="_blank" rel="noopener noreferrer" className="inline-block bg-pnw-forest text-pnw-cream rounded-full px-4 py-2 text-[0.78rem] font-semibold text-center hover:bg-pnw-sage transition-colors self-start mt-auto">
                       View Program →
                     </a>
@@ -404,10 +405,10 @@ export default function Home() {
                     className="border border-pnw-sage/15 rounded-2xl p-6 bg-pnw-cream transition-all duration-300 hover:border-pnw-sage hover:shadow-[0_8px_24px_rgba(26,58,42,0.08)] flex flex-col">
                     <div className="text-[0.72rem] font-semibold tracking-wider uppercase text-pnw-sage mb-1.5">{opp.org}</div>
                     <div className="font-serif text-[1.05rem] font-bold text-pnw-forest mb-1.5">{opp.title}</div>
-                    <div className="flex items-center gap-1.5 text-[0.8rem] text-[#888] mb-3">
+                    <div className="flex items-center gap-1.5 text-[0.8rem] text-pnw-ink-soft mb-3">
                       <MapPin className="w-3 h-3" /> {opp.meta}
                     </div>
-                    <div className="text-[0.85rem] text-[#666] leading-relaxed mb-4 flex-grow">{opp.desc}</div>
+                    <div className="text-[0.85rem] text-pnw-ink leading-relaxed mb-4 flex-grow">{opp.desc}</div>
                     <a href={opp.link} target="_blank" rel="noopener noreferrer" className="inline-block bg-pnw-forest text-pnw-cream rounded-full px-4 py-2 text-[0.78rem] font-semibold text-center hover:bg-pnw-sage transition-colors self-start mt-auto">
                       {opp.link.includes('mailto') ? 'Request Tour →' : 'Book Tour →'}
                     </a>
@@ -428,7 +429,7 @@ export default function Home() {
           <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="font-serif text-[clamp(2rem,4vw,3rem)] font-bold leading-tight text-pnw-forest tracking-tight mb-4">
             Jobs in the Area
           </motion.h2>
-          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="text-[1.15rem] text-[#555] max-w-[640px] leading-[1.75]" style={{ fontFamily: "var(--app-font-body-serif)" }}>
+          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUp} className="text-[1.15rem] text-pnw-ink max-w-[640px] leading-[1.75]" style={{ fontFamily: "var(--app-font-body-serif)" }}>
             Entry-level and part-time opportunities from employers in the Pacific Northwest who value diverse talent.
           </motion.p>
 
@@ -483,15 +484,15 @@ export default function Home() {
                     <span key={tag} className="bg-pnw-mist text-pnw-sage text-[0.7rem] font-medium px-2.5 py-0.5 rounded-lg">{tag}</span>
                   ))}
                 </div>
-                <div className="flex items-center gap-1.5 text-[0.85rem] text-[#777] mb-2">
+                <div className="flex items-center gap-1.5 text-[0.85rem] text-pnw-ink-soft mb-2">
                   <DollarSign className="w-3.5 h-3.5" /> {job.pay}
                 </div>
-                <div className="text-[0.82rem] text-[#888] leading-relaxed">{job.desc}</div>
+                <div className="text-[0.82rem] text-pnw-ink-soft leading-relaxed">{job.desc}</div>
               </motion.div>
             ))}
           </div>
           
-          <p className="text-center mt-10 text-[0.85rem] text-[#aaa]">
+          <p className="text-center mt-10 text-[0.85rem] text-pnw-ink-soft">
             Job listings are curated periodically. For the most current openings, <a href="mailto:pathwaysinnovation@gmail.com" className="text-pnw-sage hover:underline">email us</a> or follow us on Instagram <a href="https://instagram.com/pnw.pathways" target="_blank" rel="noopener noreferrer" className="text-pnw-sage hover:underline">@pnw.pathways</a>.
           </p>
         </div>

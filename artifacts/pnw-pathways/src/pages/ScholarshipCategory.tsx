@@ -28,7 +28,7 @@ export default function ScholarshipCategory() {
         <h1 className="font-serif text-4xl text-pnw-forest mb-4">
           That scholarship field doesn't exist
         </h1>
-        <p className="font-mono text-lg text-[#666] mb-8 max-w-md leading-relaxed">
+        <p className="text-lg text-pnw-ink mb-8 max-w-md leading-relaxed" style={{ fontFamily: "var(--app-font-body-serif)" }}>
           We may not have added this category yet — or you followed an old link.
         </p>
         <Button
@@ -149,12 +149,12 @@ export default function ScholarshipCategory() {
                   {schol.amount}
                 </div>
                 <p
-                  className="text-[1rem] text-[#555] leading-relaxed mb-5 flex-grow"
+                  className="text-[1rem] text-pnw-ink leading-relaxed mb-5 flex-grow"
                   style={{ fontFamily: "var(--app-font-body-serif)" }}
                 >
                   {schol.desc}
                 </p>
-                <div className="flex items-center gap-2 text-[0.8rem] text-[#888] mb-4">
+                <div className="flex items-center gap-2 text-[0.8rem] text-pnw-ink-soft mb-4">
                   <Calendar className="w-3.5 h-3.5" /> Deadline: {schol.deadline}
                 </div>
                 <a
@@ -178,7 +178,7 @@ export default function ScholarshipCategory() {
             className="mt-12 p-8 border border-dashed border-pnw-sage/30 rounded-2xl text-center"
           >
             <p
-              className="text-[1.05rem] text-[#666] leading-relaxed mb-4"
+              className="text-[1.05rem] text-pnw-ink leading-relaxed mb-4"
               style={{ fontFamily: "var(--app-font-body-serif)" }}
             >
               Found a scholarship in {category.name.toLowerCase()} we should
@@ -226,7 +226,7 @@ export default function ScholarshipCategory() {
                     {c.name}
                   </div>
                   <p
-                    className="text-[0.95rem] text-[#666] leading-snug"
+                    className="text-[0.95rem] text-pnw-ink leading-snug"
                     style={{ fontFamily: "var(--app-font-body-serif)" }}
                   >
                     {c.short}
